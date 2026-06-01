@@ -1,3 +1,0 @@
-Step 1: User inputs 3 places they want to visit in Pune.
-Step 2: The app saves these places to a database. 
-Step 3: The app displays them on a map interface.
