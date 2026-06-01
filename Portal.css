@@ -1,0 +1,309 @@
+:root {
+  --portal-bg: transparent;
+  --portal-text: #333;
+  --panel-bg: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  --panel-border: #cbd5e1;
+  --panel-text: #0f172a;
+  --glass-bg: rgba(255, 255, 255, 0.4);
+}
+
+body.dark-theme {
+  --portal-bg: #0a0f1e;
+  --portal-text: #e2e8f0;
+  --panel-bg: linear-gradient(135deg, rgba(30,41,59,0.92) 0%, rgba(15,23,42,0.95) 100%);
+  --panel-border: rgba(99, 179, 237, 0.18);
+  --panel-text: #f1f5f9;
+  --glass-bg: rgba(30, 41, 59, 0.75);
+  --card-accent: #0ea5e9;
+  background-color: var(--portal-bg);
+  color: var(--portal-text);
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  color: var(--panel-text);
+}
+
+.portal-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 5%;
+  color: var(--portal-text);
+  background: var(--portal-bg);
+  min-height: 100vh;
+  transition: all 0.3s ease;
+}
+
+.portal-container h2 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--portal-text);
+  opacity: 0.8;
+  font-size: 1.1rem;
+  margin-bottom: 3rem;
+}
+
+/* Toast Messages */
+.toast-message {
+  background: #34d399;
+  color: #0f172a;
+  font-weight: 600;
+  text-align: center;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  animation: slideDown 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  box-shadow: 0 0 20px rgba(52, 211, 153, 0.5);
+}
+
+.toast-message.admin-toast {
+  background: #0ea5e9;
+  color: white;
+  box-shadow: 0 0 20px rgba(14, 165, 233, 0.5);
+}
+
+/* Product Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+  padding-top: 1rem;
+}
+
+.product-card {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-top: 3px solid transparent;
+  color: var(--panel-text);
+}
+
+body.dark-theme .product-card {
+  border-top: 3px solid #0ea5e9;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(99,179,237,0.1);
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+body.dark-theme .product-card:hover {
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 20px rgba(14,165,233,0.2);
+  border-color: rgba(99, 179, 237, 0.4);
+  border-top-color: #38bdf8;
+}
+
+.product-header {
+  margin-bottom: 1rem;
+}
+
+.product-header h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.25rem;
+  color: #0f172a;
+}
+
+body.dark-theme .product-header h3 {
+  color: #e2e8f0;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+}
+
+.product-details {
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+
+.price {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #0ea5e9;
+}
+
+.stock {
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #475569;
+}
+
+body.dark-theme .stock {
+  color: #94a3b8;
+}
+
+.stock::before {
+  content: '';
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ✅ Green dot - in stock */
+.stock.in-stock::before {
+  background: #34d399;
+  box-shadow: 0 0 8px #34d399, 0 0 16px rgba(52,211,153,0.4);
+  animation: pulseDot 2s infinite;
+}
+
+body.dark-theme .stock.in-stock {
+  color: #6ee7b7;
+}
+
+/* 🔴 Red dot - low/out of stock */
+.stock.low-stock {
+  color: #ef4444;
+}
+
+body.dark-theme .stock.low-stock {
+  color: #fca5a5;
+}
+
+.stock.low-stock::before {
+  background: #ef4444;
+  box-shadow: 0 0 8px #ef4444, 0 0 16px rgba(239,68,68,0.4);
+  animation: pulseDot 1.2s infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(0.8); }
+}
+
+.buy-btn {
+  width: 100%;
+  padding: 1rem;
+  border: none;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.buy-btn:hover:not(.disabled) {
+  background: #0ea5e9;
+  box-shadow: 0 0 20px rgba(14, 165, 233, 0.5);
+}
+
+.buy-btn.disabled {
+  background: #cbd5e1;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+/* Admin Dashboard Specifics */
+.admin-portal {
+  max-width: 900px;
+}
+
+.all-good-panel {
+  padding: 4rem 2rem;
+  text-align: center;
+  border-color: rgba(52, 211, 153, 0.3);
+  background: rgba(52, 211, 153, 0.05);
+}
+
+.all-good-panel h3 {
+  color: #34d399;
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.alerts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.alert-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  border-left: 4px solid #ef4444;
+  position: relative;
+  overflow: hidden;
+}
+
+.alert-info h3 {
+  font-size: 1.5rem;
+  color: #7f1d1d;
+  margin-bottom: 0.25rem;
+}
+
+.stock-critical {
+  display: flex;
+  gap: 1.5rem;
+  font-weight: 500;
+  margin-top: 0.5rem;
+}
+
+.stock-critical .current {
+  color: #ef4444;
+}
+
+.stock-critical .minimum {
+  color: #b45309;
+}
+
+.restock-btn {
+  background: #0ea5e9;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.restock-btn:hover {
+  background: #0284c7;
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(14, 165, 233, 0.5);
+}
+
+/* Loaders */
+.loader {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #0ea5e9;
+  margin-top: 5rem;
+  animation: pulse 1.5s infinite;
+}
+
+/* Animations */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
